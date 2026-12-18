@@ -8,7 +8,6 @@ RAW_DIR = BASE_DIR / "data" / "raw"
 # Manager-provided datasets
 csv_files = list(RAW_DIR.glob("*.csv"))
 
-# Exclude API-generated CSV files
 manager_files = [
     file for file in csv_files
     if any(name in file.name for name in [
@@ -31,6 +30,7 @@ print("=" * 60)
 
 print("Total manager datasets found:", len(manager_files))
 
+# Load all 10 datasets
 for file in manager_files:
     print("\n" + "=" * 60)
     print("DATASET:", file.name)
@@ -48,5 +48,32 @@ for file in manager_files:
 
     print("\nMissing Values:")
     print(df.isnull().sum())
+
+
+# Fund Master Exploration
+fund_file = next(
+    file for file in manager_files
+    if "01_fund_master" in file.name
+)
+
+fund_master = pd.read_csv(fund_file)
+
+print("\n" + "=" * 60)
+print("FUND MASTER EXPLORATION")
+
+for column in [
+    "fund_house",
+    "category",
+    "sub_category",
+    "risk_category"
+]:
+    if column in fund_master.columns:
+        print(f"\nUnique {column}:")
+        print(fund_master[column].dropna().unique())
+    else:
+        print(f"\nColumn not found: {column}")
+
+print("\nFUND MASTER COLUMN NAMES:")
+print(fund_master.columns.tolist())
 
 print("\nDATA INGESTION COMPLETED")
