@@ -5,3 +5,4 @@ __pycache__/
 .env
 .vscode/
 .DS_Store
+data/db/bluestock_mf_backup.db
