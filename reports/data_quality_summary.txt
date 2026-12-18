@@ -1,0 +1,80 @@
+BLUESTOCK MUTUAL FUND ANALYTICS
+DAY 1 - DATA QUALITY SUMMARY
+
+1. Total Datasets: 10
+2. Fund Master Records: 40
+3. NAV History Records: 46,000
+4. Fund Master AMFI Codes: 40
+5. NAV History AMFI Codes: 40
+6. Missing AMFI Codes: 0
+
+VALIDATION RESULT:
+All 40 AMFI codes in the Fund Master
+are available in NAV History.
+
+OBSERVED ANOMALY:
+Monthly SIP Inflows dataset contains
+missing values (NaN) in initial YoY
+Growth records.
+
+API VALIDATION NOTE:
+Some MFAPI scheme codes returned
+scheme names that did not match the
+manager-provided target scheme names.
+These require verification before use.
+
+ 
+LIVE NAV FETCH SUMMARY:
+
+MFAPI NAV data was successfully fetched for 6 verified
+candidate scheme codes.
+
+1. HDFC Large Cap Fund - Direct Growth
+   Scheme Code: 119018
+   NAV Records: 3435
+
+2. SBI Large Cap Fund - Regular Growth
+   Scheme Code: 103504
+   NAV Records: 5068
+
+3. ICICI Prudential Large Cap Fund - Regular Growth
+   Scheme Code: 108466
+   NAV Records: 4566
+
+4. Nippon India Large Cap Fund - Regular Growth
+   Scheme Code: 106235
+   NAV Records: 4761
+
+5. Axis Large Cap Fund - Regular Growth
+   Scheme Code: 112277
+   NAV Records: 4183
+
+6. Kotak Large Cap Fund - Regular Growth
+   Scheme Code: 114458
+   NAV Records: 3924
+
+Total NAV Records Fetched: 25937
+Successfully Fetched Schemes: 6
+
+GENERATED FILES:
+
+- Six individual NAV CSV files
+- live_nav_verified_schemes.csv
+- nav_scheme_validation_verified.csv
+
+IMPORTANT DATA QUALITY OBSERVATION:
+
+The original manager-provided scheme codes returned
+different scheme names from MFAPI.
+
+Alternative candidate codes were identified through
+scheme-name searches and their API metadata was checked.
+
+The returned names correspond to renamed Large Cap
+schemes. Exact historical scheme continuity has not
+been independently established.
+
+Original manager-provided datasets and codes were
+preserved without modification.
+
+END OF DAY 1 DATA QUALITY SUMMARY.
